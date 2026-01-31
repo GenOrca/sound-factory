@@ -1,74 +1,89 @@
 # Sound Factory
 
-VARCO Sound API를 활용한 인디 게임 사운드 리소스 제작 도구입니다.
+> [한국어](README.ko.md)
 
-## 요구사항
+AI-powered sound asset production tool for game development — generates SFX, ambience, and character voices through a Streamlit web interface with automated pipelines.
+
+## Requirements
 
 - Python 3.12+
-- [VARCO API Key](https://api.varco.ai) (회원가입 후 발급)
+- [VARCO API Key](https://api.varco.ai) (sign up to get one)
 
-## 설치
+## Setup
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## 실행
+Copy `.env.example` to `.env` and set your API key:
+
+```bash
+cp .env.example .env
+```
+
+```
+VARCO_API_KEY=your_api_key_here
+```
+
+If `.env` is configured, the key will be pre-filled in the app. You can also enter it manually in the sidebar.
+
+## Run
 
 ```bash
 python -m streamlit run app.py
 ```
 
-브라우저에서 http://localhost:8501 접속 후 사이드바에 API 키를 입력합니다.
+Open http://localhost:8501 in your browser.
 
-## 기능
+## Features
 
-### 개별 API
+### Individual APIs
 
-| 탭 | 기능 | 입력 |
+| Tab | Function | Input |
 |---|---|---|
-| Text to Sound | 텍스트 프롬프트로 SFX/앰비언스 생성 | 프롬프트, 샘플 수, 모델 버전 |
-| Variation | 원본 톤 유지하면서 변형 버전 생성 | 오디오 파일, 변화 강도(0~3), 영역 지정 |
-| Mono to Stereo | 모노를 스테레오로 확장 | 오디오 파일 |
-| Looping | 끊김 없는 무한 루프 생성 | 오디오 파일, 보존 영역 |
-| Conversion | 소스를 레퍼런스 스타일로 변환 | 소스 + 레퍼런스 오디오, 변환 비율 |
-| Enhance | 배경 잡음 제거 및 음질 향상 | 오디오 파일 |
+| Text to Sound | Generate SFX/ambience from text prompt | Prompt, sample count, model version |
+| Variation | Create variations while preserving tone | Audio file, strength (0~3), region |
+| Mono to Stereo | Expand mono to stereo | Audio file |
+| Looping | Create seamless infinite loops | Audio file, preserve region |
+| Conversion | Transform source to reference style | Source + reference audio, ratio |
+| Enhance | Remove background noise | Audio file |
 
-### Pipeline (자동 워크플로우)
+### Pipelines
 
-세 가지 프리셋 파이프라인을 제공합니다.
+Three preset workflows for common game audio tasks.
 
-**SFX 라이브러리**
+**SFX Library**
 ```
 Text to Sound → Variation → Mono to Stereo
 ```
-프롬프트 하나로 여러 변형의 스테레오 SFX 에셋을 일괄 생성합니다.
+Batch-generate multiple stereo SFX variations from a single prompt.
 
-**앰비언스 루프**
+**Ambience Loop**
 ```
 Text to Sound → Mono to Stereo → Looping
 ```
-무한 반복 가능한 스테레오 배경음을 생성합니다.
+Create seamless stereo background loops.
 
-**몬스터 보이스**
+**Monster Voice**
 ```
 Enhance → Conversion → Mono to Stereo
 ```
-홈레코딩 대사를 노이즈 제거 후 몬스터/크리쳐 보이스로 변환합니다.
+Transform home-recorded dialogue into monster/creature voices.
 
-## 프로젝트 구조
+## Project Structure
 
 ```
 sound-factory/
 ├── app.py              # Streamlit UI
-├── varco_client.py     # VARCO Sound API 클라이언트
+├── varco_client.py     # VARCO Sound API client
 ├── requirements.txt
+├── .env.example
 └── README.md
 ```
 
-## API 참고
+## API Reference
 
 - Base URL: `https://openapi.ai.nc.com/sound/varco/v1/api`
-- 인증: 요청 헤더에 `OPENAPI_KEY` 포함
-- 응답: base64 인코딩된 WAV 오디오
-- [VARCO API 문서](https://api.varco.ai/ko/docs/sound-overview?version=0)
+- Auth: `OPENAPI_KEY` header
+- Response: base64-encoded WAV audio
+- [VARCO API Docs](https://api.varco.ai/ko/docs/sound-overview?version=0)
