@@ -4,6 +4,7 @@ STRINGS = {
     "en": {
         "api_key_warning": "Please enter your API key.",
         "api_key_error": "Please enter your API key in the sidebar.",
+        "api_key_loaded": "API key loaded from environment.",
         "download": "Download",
         "download_all_zip": "Download all as ZIP",
         "upload_error": "Please upload an audio file.",
@@ -91,6 +92,7 @@ STRINGS = {
     "ko": {
         "api_key_warning": "API \ud0a4\ub97c \uc785\ub825\ud558\uc138\uc694.",
         "api_key_error": "\uc0ac\uc774\ub4dc\ubc14\uc5d0\uc11c API \ud0a4\ub97c \uc785\ub825\ud574 \uc8fc\uc138\uc694.",
+        "api_key_loaded": "\ud658\uacbd \ubcc0\uc218\uc5d0\uc11c API \ud0a4\ub97c \ubd88\ub7ec\uc654\uc2b5\ub2c8\ub2e4.",
         "download": "\ub2e4\uc6b4\ub85c\ub4dc",
         "download_all_zip": "\uc804\uccb4 ZIP \ub2e4\uc6b4\ub85c\ub4dc",
         "upload_error": "\uc624\ub514\uc624 \ud30c\uc77c\uc744 \uc5c5\ub85c\ub4dc\ud558\uc138\uc694.",

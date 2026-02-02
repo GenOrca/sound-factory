@@ -18,10 +18,14 @@ with st.sidebar:
     lang = st.selectbox("Language", ["English", "한국어"], key="lang")
     L = "en" if lang == "English" else "ko"
     st.divider()
-    env_key = os.getenv("VARCO_API_KEY", "")
-    api_key = st.text_input("VARCO API Key", value=env_key, type="password").strip()
-    if not api_key:
-        st.warning(t(L, "api_key_warning"))
+    env_key = os.getenv("VARCO_API_KEY", "").strip()
+    if env_key:
+        api_key = env_key
+        st.success(t(L, "api_key_loaded"))
+    else:
+        api_key = st.text_input("VARCO API Key", type="password").strip()
+        if not api_key:
+            st.warning(t(L, "api_key_warning"))
     st.divider()
     st.markdown(
         "**Pipeline Tips**\n"
